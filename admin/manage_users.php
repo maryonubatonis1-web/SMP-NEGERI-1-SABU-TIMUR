@@ -1,149 +1,100 @@
 <?php
 require_once '../config.php';
 
-// Check if user is logged in and is admin
 if (!is_logged_in() || !is_admin()) {
     redirect('../login.php');
 }
 
-// Handle form submissions
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['toggle_status'])) {
-        $id = (int)$_POST['id'];
-        $stmt = $conn->prepare("UPDATE users SET status = CASE WHEN status = 'active' THEN 'inactive' ELSE 'active' END WHERE id = ?");
-        $stmt->bind_param("i", $id);
-        $stmt->execute();
-        $message = "User status updated successfully";
-    } elseif (isset($_POST['delete'])) {
-        $id = (int)$_POST['id'];
-        // Don't allow deleting the current admin user
-        if ($id !== $_SESSION['user_id']) {
-            $stmt = $conn->prepare("DELETE FROM users WHERE id = ?");
-            $stmt->bind_param("i", $id);
-            $stmt->execute();
-            $message = "User deleted successfully";
+$message = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['change_password'])) {
+    $user_id = sanitize($_POST['user_id']);
+    $new_password = $_POST['new_password'];
+
+    if (empty($new_password)) {
+        $message = "Password baru tidak boleh kosong.";
+    } else {
+        $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
+        $stmt = $conn->prepare("UPDATE users SET password = ? WHERE id = ?");
+        $stmt->bind_param("si", $hashed_password, $user_id);
+
+        if ($stmt->execute()) {
+            $message = "Password berhasil diubah.";
         } else {
-            $message = "Cannot delete your own account";
+            $message = "Gagal mengubah password.";
         }
     }
 }
 
-// Get users
-$result = $conn->query("SELECT * FROM users ORDER BY created_at DESC");
+// Get all users
+$result = $conn->query("SELECT id, name, email, role, status FROM users ORDER BY role, name");
 $users = $result->fetch_all(MYSQLI_ASSOC);
 
-require_once 'includes/header.php';
+$page_title = 'Kelola Pengguna';
+require_once '../includes/header.php';
 require_once 'includes/sidebar.php';
 ?>
 
-<div class="col-md-9">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Kelola Pengguna</h2>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
-            <i class="fas fa-plus"></i> Tambah Pengguna
-        </button>
-    </div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3">
+            <?php include 'includes/sidebar.php'; ?>
+        </div>
+        <div class="col-md-9">
+            <h1>Kelola Pengguna</h1>
 
-    <?php if (isset($message)): ?>
-        <div class="alert alert-success"><?php echo $message; ?></div>
-    <?php endif; ?>
+            <?php if($message): ?>
+                <div class="alert alert-info"><?php echo $message; ?></div>
+            <?php endif; ?>
 
-    <div class="card">
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-striped">
-                    <thead>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>Peran</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($users as $user): ?>
                         <tr>
-                            <th>Username</th>
-                            <th>Nama Lengkap</th>
-                            <th>Email</th>
-                            <th>Role</th>
-                            <th>Status</th>
-                            <th>Dibuat</th>
-                            <th>Aksi</th>
+                            <td><?php echo htmlspecialchars($user['name']); ?></td>
+                            <td><?php echo htmlspecialchars($user['email']); ?></td>
+                            <td><?php echo htmlspecialchars($user['role']); ?></td>
+                            <td><?php echo htmlspecialchars($user['status']); ?></td>
+                            <td>
+                                <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#changePasswordModal" data-user-id="<?php echo $user['id']; ?>" data-user-name="<?php echo htmlspecialchars($user['name']); ?>">Ubah Password</button>
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($users as $user): ?>
-                            <tr>
-                                <td><?php echo htmlspecialchars($user['username']); ?></td>
-                                <td><?php echo htmlspecialchars($user['full_name']); ?></td>
-                                <td><?php echo htmlspecialchars($user['email']); ?></td>
-                                <td>
-                                    <span class="badge bg-<?php echo $user['role'] === 'admin' ? 'danger' : ($user['role'] === 'teacher' ? 'info' : 'secondary'); ?>">
-                                        <?php echo ucfirst($user['role']); ?>
-                                    </span>
-                                </td>
-                                <td>
-                                    <span class="badge bg-<?php echo $user['status'] === 'active' ? 'success' : 'secondary'; ?>">
-                                        <?php echo ucfirst($user['status']); ?>
-                                    </span>
-                                </td>
-                                <td><?php echo date('d/m/Y', strtotime($user['created_at'])); ?></td>
-                                <td>
-                                    <form method="POST" class="d-inline">
-                                        <input type="hidden" name="id" value="<?php echo $user['id']; ?>">
-                                        <button type="submit" name="toggle_status" class="btn btn-sm btn-warning">
-                                            <i class="fas fa-toggle-<?php echo $user['status'] === 'active' ? 'off' : 'on'; ?>"></i>
-                                            <?php echo $user['status'] === 'active' ? 'Deactivate' : 'Activate'; ?>
-                                        </button>
-                                    </form>
-                                    <?php if ($user['id'] !== $_SESSION['user_id']): ?>
-                                        <form method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this user?')">
-                                            <input type="hidden" name="id" value="<?php echo $user['id']; ?>">
-                                            <button type="submit" name="delete" class="btn btn-sm btn-danger">
-                                                <i class="fas fa-trash"></i> Delete
-                                            </button>
-                                        </form>
-                                    <?php endif; ?>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
 
-<!-- Add User Modal -->
-<div class="modal fade" id="addUserModal" tabindex="-1">
+<!-- Change Password Modal -->
+<div class="modal fade" id="changePasswordModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Tambah Pengguna</h5>
+                <h5 class="modal-title">Ubah Password</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <form id="addUserForm">
+            <form method="POST">
                 <div class="modal-body">
+                    <input type="hidden" name="user_id" id="modalUserId">
+                    <p>Untuk pengguna: <strong id="modalUserName"></strong></p>
                     <div class="mb-3">
-                        <label class="form-label">Username</label>
-                        <input type="text" class="form-control" name="username" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Nama Lengkap</label>
-                        <input type="text" class="form-control" name="full_name" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input type="email" class="form-control" name="email" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Password</label>
-                        <input type="password" class="form-control" name="password" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Role</label>
-                        <select class="form-control" name="role" required>
-                            <option value="student">Student</option>
-                            <option value="teacher">Teacher</option>
-                            <option value="admin">Admin</option>
-                        </select>
+                        <label for="new_password" class="form-label">Password Baru</label>
+                        <input type="password" class="form-control" name="new_password" id="new_password" required>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <button type="submit" name="change_password" class="btn btn-primary">Ubah Password</button>
                 </div>
             </form>
         </div>
@@ -151,23 +102,20 @@ require_once 'includes/sidebar.php';
 </div>
 
 <script>
-document.getElementById('addUserForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const formData = new FormData(this);
+document.addEventListener('DOMContentLoaded', function() {
+    var changePasswordModal = document.getElementById('changePasswordModal');
+    changePasswordModal.addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+        var userId = button.getAttribute('data-user-id');
+        var userName = button.getAttribute('data-user-name');
 
-    fetch('save_user.php', {
-        method: 'POST',
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            location.reload();
-        } else {
-            alert('Error: ' + data.message);
-        }
+        var modalUserId = changePasswordModal.querySelector('#modalUserId');
+        var modalUserName = changePasswordModal.querySelector('#modalUserName');
+
+        modalUserId.value = userId;
+        modalUserName.textContent = userName;
     });
 });
 </script>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once '../includes/footer.php'; ?>

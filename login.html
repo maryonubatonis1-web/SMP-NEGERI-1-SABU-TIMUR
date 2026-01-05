@@ -31,22 +31,23 @@
         .btn-login { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%); border: none; border-radius: 8px; padding: 12px; width: 100%; font-weight: 600; color: white; transition: all 0.3s; }
         .btn-login:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102,126,234,0.4); }
         .logo { text-align: center; margin-bottom: 20px; }
-        .logo img { width: 80px; height: auto; filter: drop-shadow(0 0 10px var(--accent)); }
+        .logo img { width: 150px; height: auto; filter: drop-shadow(0 0 10px var(--accent)); display: block; margin: 0 auto; }
         .forgot-password { text-align: center; margin-top: 15px; }
         .forgot-password a { color: var(--digital-text); text-decoration: none; }
         .forgot-password a:hover { text-decoration: underline; }
         .back-link { position: absolute; top: 20px; left: 20px; color: var(--digital-text); text-decoration: none; font-size: 14px; }
         .back-link:hover { color: var(--accent); }
+
         @media (max-width: 768px) { .login-container { padding: 30px 20px; } }
     </style>
 </head>
 <body>
-    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> WELCOME TO SMP NEGERI 1 SABU TIMUR </a>
+
     <div class="login-container animate__animated animate__fadeInUp">
         <div class="logo">
-            <img src="logosmp.png" alt="Logo SMP N1 Sabu Timur" onerror="this.onerror=null;this.src='https://via.placeholder.com/80?text=Logo';">
+            <img src="logosmp.png" alt="Logo SMP N1 Sabu Timur" onerror="this.onerror=null;this.src='https://via.placeholder.com/120?text=Logo';" class="animate__animated animate__bounceIn">
         </div>
-        <h2>Login Sistem</h2>
+        <h2>Login</h2>
         <form id="loginForm">
             <div class="mb-3">
                 <label for="username" class="form-label">Username</label>

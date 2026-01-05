@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = sanitize($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    if (empty($username) || empty($password)) {C:\php\php.exe -v
+    if (empty($username) || empty($password)) {
         $error = 'Username dan password harus diisi.';
     } else {
         $stmt = $conn->prepare("SELECT id, password, role, status FROM users WHERE username = ?");

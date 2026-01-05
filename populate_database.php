@@ -3,12 +3,12 @@ require_once 'config.php';
 
 // Sample data for users
 $users = [
-    ['name' => 'Admin Utama', 'email' => 'admin@smpn1sabutimur.sch.id', 'password' => password_hash('admin123', PASSWORD_DEFAULT), 'role' => 'admin', 'nis' => null],
-    ['name' => 'Atinormiati Ludji', 'email' => 'kepala@smpn1sabutimur.sch.id', 'password' => password_hash('teacher123', PASSWORD_DEFAULT), 'role' => 'teacher', 'nis' => null],
-    ['name' => 'Mesrina Ly', 'email' => 'mesrina@smpn1sabutimur.sch.id', 'password' => password_hash('teacher123', PASSWORD_DEFAULT), 'role' => 'teacher', 'nis' => null],
-    ['name' => 'Maritje J Lokay', 'email' => 'maritje@smpn1sabutimur.sch.id', 'password' => password_hash('teacher123', PASSWORD_DEFAULT), 'role' => 'teacher', 'nis' => null],
-    ['name' => 'Ahmad Siswa', 'email' => 'ahmad@student.sch.id', 'password' => password_hash('student123', PASSWORD_DEFAULT), 'role' => 'student', 'nis' => '2024001'],
-    ['name' => 'Siti Siswi', 'email' => 'siti@student.sch.id', 'password' => password_hash('student123', PASSWORD_DEFAULT), 'role' => 'student', 'nis' => '2024002'],
+    ['name' => 'Admin Utama', 'email' => 'admin@smpn1sabutimur.sch.id', 'password' => password_hash('spenza2006', PASSWORD_DEFAULT), 'role' => 'admin', 'nis' => null],
+    ['name' => 'Atinormiati Ludji', 'email' => 'kepala@smpn1sabutimur.sch.id', 'password' => password_hash('spenza2006', PASSWORD_DEFAULT), 'role' => 'teacher', 'nis' => null],
+    ['name' => 'Mesrina Ly', 'email' => 'mesrina@smpn1sabutimur.sch.id', 'password' => password_hash('spenza2006', PASSWORD_DEFAULT), 'role' => 'teacher', 'nis' => null],
+    ['name' => 'Maritje J Lokay', 'email' => 'maritje@smpn1sabutimur.sch.id', 'password' => password_hash('spenza2006', PASSWORD_DEFAULT), 'role' => 'teacher', 'nis' => null],
+    ['name' => 'Ahmad Siswa', 'email' => 'ahmad@student.sch.id', 'password' => password_hash('spenza2006', PASSWORD_DEFAULT), 'role' => 'student', 'nis' => '2024001'],
+    ['name' => 'Siti Siswi', 'email' => 'siti@student.sch.id', 'password' => password_hash('spenza2006', PASSWORD_DEFAULT), 'role' => 'student', 'nis' => '2024002'],
 ];
 
 // Insert users
@@ -167,8 +167,8 @@ foreach ($grades as $grade) {
 echo "Database populated successfully with sample data!";
 echo "<br><br>";
 echo "<strong>Login Credentials:</strong><br>";
-echo "Admin: admin@smpn1sabutimur.sch.id / admin123<br>";
-echo "Teacher: mesrina@smpn1sabutimur.sch.id / teacher123<br>";
-echo "Student: ahmad@student.sch.id / student123<br>";
-echo "Student: siti@student.sch.id / student123<br>";
+echo "Admin: admin@smpn1sabutimur.sch.id / spenza2006<br>";
+echo "Teacher: mesrina@smpn1sabutimur.sch.id / spenza2006<br>";
+echo "Student: ahmad@student.sch.id / spenza2006<br>";
+echo "Student: siti@student.sch.id / spenza2006<br>";
 ?>

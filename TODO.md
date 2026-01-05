@@ -5,6 +5,9 @@
 - [x] Create database.sql (schema and sample data)
 - [x] Create login.php (authentication system)
 - [x] Create logout.php (session destruction)
+- [x] Update login to use username and password only
+- [x] Set all user passwords to 'spenza2006'
+- [x] Create admin functionality to change user passwords
 - [ ] Create register.php (user registration - optional)
 
 ## Phase 2: Admin Panel
