@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SMP N1 Sabu Timur — Pendidikan berkualitas, kurikulum merdeka, prestasi, dan program unggulan di Nusa Tenggara Timur.">
+    <meta name="keywords" content="SMP, Sabu Timur, Pendidikan, Kurikulum Merdeka, Sekolah, NTT">
+    <meta name="author" content="SMP N1 Sabu Timur">
+    <meta property="og:title" content="SMP N1 Sabu Timur" />
+    <meta property="og:description" content="Sekolah Menengah Pertama unggulan di Sabu Timur, NTT. Program akademik, ekstrakurikuler, dan prestasi." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://example.org/web_sman1SATIM.html" />
+    <meta property="og:image" content="https://via.placeholder.com/1200x630?text=SMP+N1+Sabu+Timur" />
+    <meta name="theme-color" content="#667eea">
+    <title>SMP N1 Sabu Timur - Sekolah Berkualitas di NTT</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://unpkg.com/aos@next/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.2.0/css/glightbox.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="/site.webmanifest">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "School",
+      "name": "SMP N1 Sabu Timur",
+      "url": "https://web_sman1SATIM.html",
+      "logo": "https://via.placeholder.com/400x120?text=Logo",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Pendidikan No.1",
+        "addressLocality": "Sabu Timur",
+        "addressRegion": "NTT",
+        "postalCode": "85391",
+        "addressCountry": "ID"
+      },
+      "telephone": "(0380) 123-4567",
+      "sameAs": ["https://facebook.com/your-school","https://instagram.com/your-school"]
+    }
+    </script>
+    <style>
+        :root { --accent: #667eea; --accent-2: #764ba2; --glass: rgba(255,255,255,0.06); }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', 'Arial', sans-serif; background: linear-gradient(180deg,#f8f9fa 0%, #f0f4ff 100%); overflow-x: hidden; color: #222; }
+        .hero { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%); color: white; padding: 140px 0 100px 0; position: relative; overflow: hidden; }
+        .hero .container { position: relative; z-index: 2; }
+        .hero::after { content: ''; position: absolute; inset: -20% -10% -10% -10%; background: radial-gradient(ellipse at center, rgba(255,255,255,0.08), transparent 40%); transform: rotate(15deg); z-index:1; }
+        .hero h1 { font-size: 3.2rem; letter-spacing: -1px; font-weight:700; text-shadow: 0 6px 30px rgba(0,0,0,0.2); }
+        .hero p { font-size: 1.15rem; opacity: .95; }
+        .cta { margin-top: 20px; }
+        .navbar { background-color: rgba(52, 58, 64, 0.85); backdrop-filter: blur(8px); }
+        .footer { background: linear-gradient(to right, #343a40, #495057); color: white; padding: 40px 0; }
+        .card { transition: all 0.35s cubic-bezier(.2,.9,.2,1); box-shadow: 0 8px 20px rgba(27,39,74,0.06); border-radius: 12px; cursor: default; }
+        .card:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 18px 40px rgba(39,52,102,0.12); }
+        .card-click { cursor: pointer; }
+        .card-click:focus { outline: 3px solid rgba(102,126,234,0.3); }
+        .glass { background: rgba(255,255,255,0.6); border-radius: 12px; padding: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); }
+        .achievement-counter { font-size: 2.25rem; font-weight: 800; color: #0b5ed7; }
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; z-index: 2000; display: none; }
+        .gallery-thumb { border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); transition: transform .2s ease; }
+        .gallery-thumb:hover { transform: translateY(-6px) scale(1.02); }
+        .curriculum-item { cursor: pointer; }
+        .teacher-profile { display: flex; gap: 20px; align-items: center; padding: 20px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .teacher-img { width: 180px; height: 180px; object-fit: cover; border-radius: 15px; border: 4px solid var(--accent); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .teacher-info h3 { margin: 0 0 10px 0; color: var(--accent); font-size: 1.8rem; font-weight: 700; }
+        .teacher-info p { margin: 5px 0; font-size: 1rem; line-height: 1.5; }
+        .teacher-info strong { color: #333; }
+        @media (max-width: 768px){ .hero { padding: 100px 0 60px; } .hero h1 { font-size: 2rem; } .teacher-profile { flex-direction: column; text-align: center; } .teacher-img { width: 150px; height: 150px; } }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand animate__animated animate__bounce" href="#">
+                <img src="logosmp.png" alt="Logo SMP N1 Sabu Timur" class="site-logo me-2" onerror="this.onerror=null;this.src='https://via.placeholder.com/64?text=Logo';">
+                <span class="brand-text">SMP N1 Sabu Timur</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#staff">Staf & Guru</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#curriculum">Kurikulum</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#achievements">Prestasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">Berita</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimoni</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+                    <li class="nav-item"><a class="btn btn-outline-light ms-3" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero text-center">
+        <div class="container">
+            <img src="logosmp.png" alt="Logo SMP N1 Sabu Timu" class="site-hero-logo mb-3" onerror="this.onerror=null;this.src='https://via.placeholder.com/120x60?text=Logo';">
+            <h1 class="animate__animated animate__fadeInDown">Selamat Datang di SMP N1 Sabu Timur</h1>
+            <p class="animate__animated animate__fadeInUp delay-1s">Mendidik Generasi Unggul untuk Masa Depan</p>
+            <a href="#about" class="btn btn-light btn-lg animate__animated animate__pulse">Pelajari Lebih Lanjut</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 animate-on-scroll digital-style">
+        <div class="container">
+            <h2 class="text-center mb-4">Tentang Sekolah</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <p>SMP N1 Sabu Timur adalah sekolah menengah pertama negeri yang terletak di Kabupaten Sabu Timur, Provinsi Nusa Tenggara Timur, Indonesia. Didirikan pada tahun 1980, sekolah ini berkomitmen untuk memberikan pendidikan berkualitas tinggi dengan fokus pada pengembangan karakter, akademik, dan keterampilan siswa.</p>
+                    <p>Visi: Menjadi sekolah unggulan yang menghasilkan siswa berprestasi, berakhlak mulia, dan siap menghadapi tantangan global.</p>
+                    <p>Misi: Menyediakan lingkungan belajar yang inovatif, mendukung pengembangan potensi siswa, dan berkolaborasi dengan masyarakat.</p>
+                </div>
+                <div class="col-md-6">
+                        <img src="fotogedung.jpg" alt="Gedung Sekolah SMP N1 Sabu Timur" class="img-fluid rounded shadow school-photo" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1526506118085-df1b83a1d1f6?auto=format&fit=crop&w=800&q=80';">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Section -->
+    <section id="staff" class="py-5 bg-light animate-on-scroll digital-style">
+        <div class="container">
+            <h2 class="text-center mb-4">Staf & Guru</h2>
+            <div class="row g-4">
+                <!-- repeat and vary staff entries to show a full team -->
+                <div class="col-sm-6 col-md-4">
+                    <div class="teacher-profile card-click" role="button" tabindex="0" data-title="Atinormiati Ludji — Kepala Sekolah" data-content='<p><strong>Atinormiati Ludji</strong> — Kepala Sekolah dengan pengalaman administratif dan kurikulum selama 15+ tahun. Menekankan kepemimpinan berbasis empati dan kinerja akademik.</p><ul><li>Program: mentoring & sekolah ramah keluarga</li><li>Email: kepala@smpn1.example</li></ul>'>
+                        <img src="kepsek.png" alt="Foto Atinormiati Ludji" class="teacher-img">
+                        <div class="teacher-info">
+                            <h3>Atinormiati Ludji</h3>
+                            <p><strong>Kepala Sekolah</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="teacher-profile card-click" role="button" tabindex="0" data-title="Jane Smith — Guru Matematika" data-content='<p><strong>Jane Smith</strong> — Guru Matematika, menggunakan pendekatan proyek dan kompetisi untuk melatih kemampuan problem solving siswa.</p><ul><li>Juara pembimbing matematika kabupaten 2022</li><li>Email: jane@smpn1.example</li></ul>'>
+                        <img src="mesri.png" alt="Foto Mesrina Ly" class="teacher-img">
+                        <div class="teacher-info">
+                            <h3>Mesrina Ly, S. Si, Gr</h3>
+                            <p><strong>Guru Matematika</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Ayu Lestari — Guru IPA" data-content='<p><strong>Ayu Lestari</strong> — Guru IPA yang memimpin praktikum laboratorium dan pelatihan sains lapangan.</p><ul><li>Fokus: pembelajaran eksperimen</li></ul>'>
+                        <img src="anet.png" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Maritje J Lokay</h5>
+                            <p class="card-text">Guru Ilmu Pengatahuan Alam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Ayu Lestari — Guru IPA" data-content='<p><strong>Ayu Lestari</strong> — Guru IPA yang memimpin praktikum laboratorium dan pelatihan sains lapangan.</p><ul><li>Fokus: pembelajaran eksperimen</li></ul>'>
+                        <img src="maritje.png" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Maritje J Lokay</h5>
+                            <p class="card-text">Guru Ilmu Pengatahuan Alam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Rudi Hartono — Guru IPS" data-content='<p><strong>Rudi Hartono</strong> — Guru IPS dengan minat pada studi budaya lokal dan sejarah.</p>'>
+                        <img src="norsa.png" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Norianti Rihi, S. Pd. Gr</h5>
+                            <p class="card-text">Guru IPS</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Siti Aminah — Guru Bahasa Inggris" data-content='<p><strong>Siti Aminah</strong> — Guru Bahasa Inggris dengan pendekatan komunikasi praktis dan club bahasa.</p>'>
+                        <img src="aris.png" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Arison Modjo Djami, S. Pd. Gr</h5>
+                            <p class="card-text">Guru PJOK</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Andi Putra — Guru PJOK" data-content='<p><strong>Andi Putra</strong> — PJOK coach, memimpin pembinaan olahraga sekolah.</p>'>
+                        <img src="apri pjok.png" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Aprianus Riwu Djami, S. Pd. Gr</h5>
+                            <p class="card-text">Guru PJOK</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Maya Putri — Guru Seni" data-content='<p><strong>Maya Putri</strong> — Guru Seni yang memimpin ekskul seni dan pameran karya siswa.</p>'>
+                        <img src="reni.png" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Reni Banga, S. Pd. Gr</h5>
+                            <p class="card-text">Guru Bahasa Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Maya Putri — Guru Seni" data-content='<p><strong>Maya Putri</strong> — Guru Seni yang memimpin ekskul seni dan pameran karya siswa.</p>'>
+                        <img src="kire.png" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Kirenius Labu Ipi, S.Pd. Gr</h5>
+                            <p class="card-text">Guru Ilmu Pengatahuan Alam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Maya Putri — Guru Seni" data-content='<p><strong>Maya Putri</strong> — Guru Seni yang memimpin ekskul seni dan pameran karya siswa.</p>'>
+                        <img src="albert.png" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Albertina Tari, S. Pd. Gr</h5>
+                            <p class="card-text">Guru Agama</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Maya Putri — Guru Seni" data-content='<p><strong>Maya Putri</strong> — Guru Seni yang memimpin ekskul seni dan pameran karya siswa.</p>'>
+                        <img src="jubliana.png" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Jublina Talo S.Pd. Gr</h5>
+                            <p class="card-text">Guru Bahasa Inggris</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Maya Putri — Guru Seni" data-content='<p><strong>Maya Putri</strong> — Guru Seni yang memimpin ekskul seni dan pameran karya siswa.</p>'>
+                        <img src="esti.png" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Esti Giri, S. Pd. Gr</h5>
+                            <p class="card-text">Guru BK</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Maya Putri — Guru Seni" data-content='<p><strong>Maya Putri</strong> — Guru Seni yang memimpin ekskul seni dan pameran karya siswa.</p>'>
+                        <img src="evo.png" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Evo Pandual</h5>
+                            <p class="card-text">Guru Informatika</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Maya Putri — Guru Seni" data-content='<p><strong>Maya Putri</strong> — Guru Seni yang memimpin ekskul seni dan pameran karya siswa.</p>'>
+                        <img src="" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">siapa ya</h5>
+                            <p class="card-text">Guru BK</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card text-center card-click p-2" role="button" tabindex="0" data-title="Budi Santoso — Guru Prakarya" data-content='<p><strong>Budi Santoso</strong> — Guru Prakarya, mengajarkan keterampilan teknis dan kewirausahaan.</p>'>
+                        <img src="sumar.png" class="card-img-top rounded-circle mx-auto mt-3" style="width:250px;height:250px;object-fit:cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Sumartince Haba Radja, S.Pd. Gr</h5>
+                            <p class="card-text">Guru Seni Budaya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center mt-3">Tim pengajar kami terdiri dari 25 guru profesional dengan pengalaman bertahun-tahun.</p>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="curriculum" class="py-5 animate-on-scroll digital-style">
+        <div class="container">
+            <h2 class="text-center mb-4">Kurikulum</h2>
+            <p>Sekolah ini mengikuti Kurikulum Merdeka dari Kementerian Pendidikan Indonesia, yang menekankan pembelajaran aktif, proyek, dan pengembangan soft skills. Mata pelajaran utama meliputi:</p>
+            <ul class="list-group">
+                <li class="list-group-item list-group-item-action curriculum-item" role="button" tabindex="0" data-title="Bahasa Indonesia" data-content='<p>Mengembangkan kemampuan berbahasa, menulis, membaca, dan berpidato dengan penekanan pada literasi.</p>'><i class="fas fa-book"></i> Bahasa Indonesia</li>
+                <li class="list-group-item list-group-item-action curriculum-item" role="button" tabindex="0" data-title="Matematika" data-content='<p>Fokus pada pemahaman konsep, problem solving, dan aplikasi dalam kehidupan sehari-hari.</p>'><i class="fas fa-calculator"></i> Matematika</li>
+                <li class="list-group-item list-group-item-action curriculum-item" role="button" tabindex="0" data-title="IPA" data-content='<p>Praktikum laboratorium, eksperimen dan studi lapangan untuk memahami konsep ilmiah.</p>'><i class="fas fa-flask"></i> IPA (Ilmu Pengetahuan Alam)</li>
+                <li class="list-group-item list-group-item-action curriculum-item" role="button" tabindex="0" data-title="IPS" data-content='<p>Memahami sejarah, geografi, dan dinamika sosial masyarakat.</p>'><i class="fas fa-globe"></i> IPS (Ilmu Pengetahuan Sosial)</li>
+                <li class="list-group-item list-group-item-action curriculum-item" role="button" tabindex="0" data-title="Bahasa Inggris" data-content='<p>Berfokus pada komunikasi, pemahaman teks, dan keterampilan berbicara.</p>'><i class="fas fa-language"></i> Bahasa Inggris</li>
+                <li class="list-group-item list-group-item-action curriculum-item" role="button" tabindex="0" data-title="PJK" data-content='<p>Pendidikan Jasmani: kebugaran, olahraga dan kesehatan untuk perkembangan fisik siswa.</p>'><i class="fas fa-running"></i> Pendidikan Jasmani dan Kesehatan</li>
+                <li class="list-group-item list-group-item-action curriculum-item" role="button" tabindex="0" data-title="Seni Budaya" data-content='<p>Mengasah kreativitas melalui seni visual, musik, dan tari.</p>'><i class="fas fa-palette"></i> Seni Budaya</li>
+                <li class="list-group-item list-group-item-action curriculum-item" role="button" tabindex="0" data-title="Prakarya" data-content='<p>Prakarya: keterampilan teknis dan kerajinan tangan untuk pengembangan keterampilan kerja.</p>'><i class="fas fa-cut"></i> Prakarya</li>
+                <li class="list-group-item list-group-item-action curriculum-item" role="button" tabindex="0" data-title="Agama" data-content='<p>Agama:mata pelajaran wajib yang bertujuan membimbing siswa memahami, menghayati, dan mengamalkan ajaran agamanya sebagai landasan moral, etika, dan spiritual untuk membentuk karakter mulia, kepribadian kuat, serta menjadi insan yang beriman, bertakwa, dan berakhlak baik, bukan hanya pengetahuan teori, tapi juga pembiasaan perilaku baik sehari-hari.</p>'><i class="fas fa-church"></i> Agama</li>
+                <li class="list-group-item list-group-item-action curriculum-item" role="button" tabindex="0" data-title="PKN" data-content='<p>Pendidikan Kewarganegaraan: mata pelajaran yang bertujuan membentuk warga negara Indonesia yang baik, cerdas, berkarakter, dan cinta tanah air, dengan mengajarkan pengetahuan, nilai, dan sikap berdasarkan Pancasila, UUD 1945, Bhinneka Tunggal Ika, serta NKRI, agar siswa paham hak dan kewajiban serta mampu berpartisipasi aktif dalam kehidupan berbangsa dan bernegara.</p>'><i class="fas fa-balance-scale"></i>PKN (Pendidikan Kewarganegaraan) </li>
+                <li class="list-group-item list-group-item-action curriculum-item" role="button" tabindex="0" data-title="Informatika" data-content='<p>Informatika: ilmu yang mempelajari pengolahan, penyimpanan, penyebaran, dan penggunaan data serta informasi secara sistematis menggunakan teknologi komputer, mencakup pengembangan perangkat lunak, analisis matematis, jaringan, kecerdasan buatan, hingga keamanan siber.</p>'><i class="fas fa-laptop-code"></i> INFORMATIKA</li>
+            </ul>
+            <p class="mt-3">Ekstrakurikuler: Pramuka, Olahraga, Seni, dan Keterampilan.</p>
+        </div>
+    </section>
+
+    <!-- Programs & Extracurricular -->
+    <section id="programs" class="py-5 bg-white animate-on-scroll digital-style">
+        <div class="container">
+            <h2 class="text-center mb-4">Program & Ekstrakurikuler Unggulan</h2>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="card glass p-3">
+                        <h5><i class="fas fa-lightbulb text-primary"></i> Program Literasi</h5>
+                        <p>Meningkatkan kemampuan membaca, menulis, dan berpikir kritis dengan program literasi berkala.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card glass p-3">
+                        <h5><i class="fas fa-flask text-primary"></i> Program Sains & Eksperimen</h5>
+                        <p>Praktikum, projek sains, dan kompetisi untuk mengembangkan minat STEM.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card glass p-3">
+                        <h5><i class="fas fa-users text-primary"></i> Pengembangan Karakter</h5>
+                        <p>Program kepemimpinan, kegiatan sosial dan kerjasama komunitas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-5 bg-light animate-on-scroll section-dim digital-style">
+        <div class="container">
+            <h2 class="text-center mb-4">Prestasi Kami</h2>
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <div class="achievement-item text-center">
+                        <div class="achievement-counter digital-counter">500+</div>
+                        <p class="achievement-label achievement-label--black">Siswa Lulus dengan Nilai Tinggi</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="achievement-item text-center">
+                        <div class="achievement-counter digital-counter">25</div>
+                        <p class="achievement-label achievement-label--black">Guru Berpengalaman</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="achievement-item text-center">
+                        <div class="achievement-counter digital-counter">10</div>
+                        <p class="achievement-label achievement-label--black">Juara Lomba Tingkat Nasional</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="achievement-item text-center">
+                        <div class="achievement-counter digital-counter">95%</div>
+                        <p class="achievement-label achievement-label--black">Tingkat Kelulusan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Projects -->
+    <section id="projects" class="py-5 animate-on-scroll bg-light section-dim digital-style">
+        <div class="container">
+            <h2 class="text-center mb-4">Proyek Siswa & Karya</h2>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="zoom-in">
+                    <div class="card card-click project-card" role="button" tabindex="0" data-title="Proyek Robotika" data-content='<div class="project-detail"><img src="images/robotika-logo.png" alt="Logo Robotika" style="max-width:140px;margin-bottom:10px;display:block"><p><strong>Proyek Robotika</strong> — Siswa merakit robot penjejak garis untuk kompetisi lokal.</p><ul><li>Fitur: sensor, pemrograman microcontroller</li><li>Pembimbing: Andi Putra</li><li>Status: Aktif</li></ul></div>'> 
+                        <img src="fotogedung.jpg" class="card-img-top" alt="Robotika">
+                        <div class="card-body"><span class="digital-badge">Proyek</span><h5 class="card-title">Robotika</h5><p class="card-text">Tim robotika memanfaatkan logika dan pemrograman. </p></div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card card-click project-card" role="button" tabindex="0" data-title="Proyek Energi Terbarukan" data-content='<div class="project-detail"><img src="images/energi-logo.png" alt="Logo Energi" style="max-width:140px;margin-bottom:10px;display:block"><p><strong>Panel Surya Sederhana</strong> — Rancang bangun panel surya mini untuk penerangan kelas dan uji lapangan.</p><ul><li>Metode: pengukuran efisiensi</li><li>Pembimbing: Ayu Lestari</li><li>Status: Prototipe</li></ul></div>'> 
+                        <img src="fotogedung.jpg" class="card-img-top" alt="Energi">
+                        <div class="card-body"><span class="digital-badge">Proyek</span><h5 class="card-title">Energi Terbarukan</h5><p class="card-text">Praktikum dan uji lapangan kecil. </p></div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card card-click project-card" role="button" tabindex="0" data-title="Proyek Seni dan Pameran" data-content='<div class="project-detail"><img src="images/seni-logo.png" alt="Logo Seni" style="max-width:140px;margin-bottom:10px;display:block"><p><strong>Pameran Karya Seni</strong> — Karya seni siswa dipamerkan dan dilelang untuk kegiatan sosial.</p><ul><li>Jenis: lukisan, kriya, fotografi</li><li>Pembimbing: Maya Putri</li><li>Status: Tahunan</li></ul></div>'> 
+                        <img src="fotogedung.jpg" class="card-img-top" alt="Seni">
+                        <div class="card-body"><span class="digital-badge">Proyek</span><h5 class="card-title">Seni & Kreativitas</h5><p class="card-text">Pameran dan kegiatan seni berkelanjutan.</p></div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Events Calendar -->
+    <section id="events" class="py-5 bg-white animate-on-scroll">
+        <div class="container">
+            <h2 class="text-center mb-4">Kalender & Kegiatan</h2>
+            <div class="row g-3">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="card p-3">
+                        <h5>Agustus 2025</h5>
+                        <ul>
+                            <li>17 Aug — Upacara Hari Kemerdekaan</li>
+                            <li>20 Aug — Pendaftaran Siswa Baru (gelombang 1)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card p-3">
+                        <h5>Oktober 2025</h5>
+                        <ul>
+                            <li>15 Oct — Pesta Olahraga</li>
+                            <li>20 Oct — Lomba Kesenian</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card p-3">
+                        <h5>November 2025</h5>
+                        <ul>
+                            <li>10 Nov — Pameran Sains</li>
+                            <li>25 Nov — Ujian Tengah Semester</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="py-5 animate-on-scroll">
+        <div class="container">
+            <h2 class="text-center mb-4">Berita & Acara Terbaru</h2>
+            <div class="row g-4">
+                <!-- Generate an extended list of news cards -->
+                <div class="col-md-4">
+                    <div class="card card-click" role="button" tabindex="0" data-title="Pesta Olahraga Sekolah" data-content='<p>Audit: acara olahraga tanggal 15 Oktober 2023 berhasil dengan partisipasi penuh siswa dan pemenang lomba tingkat sekolah.</p>'>
+                        <img src="fotogedung.jpg" alt="Berita" class="card-img-top">
+                        <div class="card-body"><h5 class="card-title">Pesta Olahraga Sekolah</h5><p class="card-text">15 Oktober 2023 — olaraga bersama tiap hari jum'at.</p></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-click" role="button" tabindex="0" data-title="Lomba Sains - Juara 2" data-content='<p>Tim lomba sains meraih Juara 2 di tingkat kabupaten, prestasi yang membanggakan.</p>'>
+                        <img src="fotogedung.jpg" alt="Berita" class="card-img-top">
+                        <div class="card-body"><h5 class="card-title">Lomba Sains Tingkat Kabupaten</h5><p class="card-text">20 November 2023 — kategori fisika.</p></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-click" role="button" tabindex="0" data-title="Perayaan Hari Kemerdekaan" data-content='<p>Perayaan 17 Agustus berlangsung meriah dengan berbagai lomba tradisional.</p>'>
+                        <img src="fotogedung.jpg" alt="Berita" class="card-img-top">
+                        <div class="card-body"><h5 class="card-title">Perayaan Hari Kemerdekaan</h5><p class="card-text">17 Agustus 2023 — upacara dan lomba meriah.</p></div>
+                    </div>
+                </div>
+
+                <!-- More news items -->
+                <div class="col-md-4">
+                    <div class="card card-click" role="button" tabindex="0" data-title="Pelatihan Guru" data-content='<p>Workshop profesional untuk guru mengenai metode pembelajaran aktif.</p>'>
+                        <img src="fotogedung.jpg" alt="Pelatihan" class="card-img-top">
+                        <div class="card-body"><h5 class="card-title">Pelatihan Guru</h5><p class="card-text">Pelatihan kurikulum dan metodologi modern.</p></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-click" role="button" tabindex="0" data-title="Donasi Perpustakaan" data-content='<p>Donasi buku untuk pengayaan perpustakaan sekolah.</p>'>
+                        <img src="fotogedung.jpg" alt="Donasi" class="card-img-top">
+                        <div class="card-body"><h5 class="card-title">Donasi Perpustakaan</h5><p class="card-text">Penambahan koleksi buku pelajaran dan bacaan.</p></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-click" role="button" tabindex="0" data-title="Kegiatan Kewirausahaan" data-content='<p>Proyek kewirausahaan siswa menampilkan produk kreatif untuk pasar lokal.</p>'>
+                        <img src="fotogedung.jpg" alt="Kewirausahaan" class="card-img-top">
+                        <div class="card-body"><h5 class="card-title">Proyek Kewirausahaan</h5><p class="card-text">Belajar berwirausaha sejak dini.</p></div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card card-click" role="button" tabindex="0" data-title="Pameran Sains" data-content='<p>Pameran Sains tahunan menampilkan eksperimen dan hasil proyek siswa.</p>'>
+                        <img src="fotogedung.jpg" alt="Pameran" class="card-img-top">
+                        <div class="card-body"><h5 class="card-title">Pameran Sains</h5><p class="card-text">Demonstrasi eksperimen siswa.</p></div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card card-click" role="button" tabindex="0" data-title="Lomba Kesenian" data-content='<p>Festival kesenian menampilkan drama, tari, dan musik siswa.</p>'>
+                        <img src="fotogedung.jpg" alt="Kesenian" class="card-img-top">
+                        <div class="card-body"><h5 class="card-title">Lomba Kesenian</h5><p class="card-text">Kreativitas siswa pada seni pentas.</p></div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card card-click" role="button" tabindex="0" data-title="Kesehatan & Pemeriksaan" data-content='<p>Pemeriksaan kesehatan berkala bagi siswa bekerja sama dengan puskesmas.</p>'>
+                        <img src="fotogedung.jpg" alt="Kesehatan" class="card-img-top">
+                        <div class="card-body"><h5 class="card-title">Pemeriksaan Kesehatan</h5><p class="card-text">Kegiatan kesehatan untuk siswa.</p></div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center mt-4"><a href="#news" class="btn btn-outline-primary">Lihat Semua Berita</a></p>
+        </div>
+    </section>
+
+    <!-- News modals (generic detailModal will handle many cards), but ensure unique modals for important items if needed -->
+
+    <!-- Modals for News -->
+    <div class="modal fade" id="newsModal1" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Pesta Olahraga Sekolah</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Detail lengkap tentang acara olahraga...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- News Modal 2 -->
+    <div class="modal fade" id="newsModal2" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Lomba Sains Tingkat Kabupaten</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Detail lengkap tentang lomba sains dan prestasi siswa kami.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- News Modal 3 -->
+    <div class="modal fade" id="newsModal3" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Perayaan Hari Kemerdekaan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Detail kegiatan perayaan dan dokumentasi acara.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Detail Modal (used for staff, curriculum, etc.) -->
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detailModalLabel">Detail</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="detailModalBody">
+                    <!-- populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-5 bg-light animate-on-scroll">
+        <div class="container">
+            <h2 class="text-center mb-4">Galeri</h2>
+            <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="fotogedung.jpg" class="d-block w-100" alt="Galeri">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="fotogedung.jpg" class="d-block w-100" alt="Galeri">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="fotogedung.jpg" class="d-block w-100" alt="Galeri">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Gallery Thumbnails (click to view) -->
+        <div class="container mt-4">
+            <div class="row gx-3 gy-3">
+                <div class="col-md-3 col-sm-6">
+                    <a href="https://via.placeholder.com/1600x1000?text=Kelas+1" class="glightbox" data-gallery="school-gallery">
+                        <img src="fotogedung.jpg" class="img-fluid gallery-thumb" alt="Kelas 1">
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="https://via.placeholder.com/1600x1000?text=Lab+Komputer" class="glightbox" data-gallery="school-gallery">
+                        <img src="fotogedung.jpg" class="img-fluid gallery-thumb" alt="Lab Komputer">
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="https://via.placeholder.com/1600x1000?text=Lapangan+Olahraga" class="glightbox" data-gallery="school-gallery">
+                        <img src="fotogedung.jpg" class="img-fluid gallery-thumb" alt="Lapangan Olahraga">
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="https://via.placeholder.com/1600x1000?text=Perpustakaan" class="glightbox" data-gallery="school-gallery">
+                        <img src="fotogedung.jpg" class="img-fluid gallery-thumb" alt="Perpustakaan">
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="https://via.placeholder.com/1600x1000?text=Laboratorium" class="glightbox" data-gallery="school-gallery">
+                        <img src="fotogedung.jpg" class="img-fluid gallery-thumb" alt="Laboratorium">
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="https://via.placeholder.com/1600x1000?text=Ruang+Kelas+Modern" class="glightbox" data-gallery="school-gallery">
+                        <img src="fotogedung.jpg" class="img-fluid gallery-thumb" alt="Ruang Kelas Modern">
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="https://via.placeholder.com/1600x1000?text=Kegiatan+Ekstrakurikuler" class="glightbox" data-gallery="school-gallery">
+                        <img src="fotogedung.jpg" class="img-fluid gallery-thumb" alt="Ekstrakurikuler">
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="https://via.placeholder.com/1600x1000?text=Pameran+Seni" class="glightbox" data-gallery="school-gallery">
+                        <img src="fotogedung.jpg" class="img-fluid gallery-thumb" alt="Pameran Seni">
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="https://via.placeholder.com/1600x1000?text=Kegiatan+Outbond" class="glightbox" data-gallery="school-gallery">
+                        <img src="fotogedung.jpg" class="img-fluid gallery-thumb" alt="Outbond">
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="https://via.placeholder.com/1600x1000?text=Upacara+Sekolah" class="glightbox" data-gallery="school-gallery">
+                        <img src="fotogedung.jpg" class="img-fluid gallery-thumb" alt="Upacara Sekolah">
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="https://via.placeholder.com/1600x1000?text=Pentas+Siswa" class="glightbox" data-gallery="school-gallery">
+                        <img src="fotogedung.jpg" class="img-fluid gallery-thumb" alt="Pentas Siswa">
+                    </a>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <a href="https://via.placeholder.com/1600x1000?text=Penghargaan+Sekolah" class="glightbox" data-gallery="school-gallery">
+                        <img src="fotogedung.jpg" class="img-fluid gallery-thumb" alt="Penghargaan Sekolah">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials animate-on-scroll">
+        <div class="container">
+            <h2 class="text-center mb-4">Testimoni Siswa</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <blockquote class="blockquote">
+                        <p>"SMP N1 Sabu Timur memberikan pengalaman belajar yang luar biasa!"</p>
+                        <footer class="blockquote-footer">Siswa Alumni</footer>
+                    </blockquote>
+                </div>
+                <div class="col-md-4">
+                    <blockquote class="blockquote">
+                        <p>"Guru-guru di sini sangat mendukung dan inspiratif."</p>
+                        <footer class="blockquote-footer">Orang Tua Siswa</footer>
+                    </blockquote>
+                </div>
+                <div class="col-md-4">
+                    <blockquote class="blockquote">
+                        <p>"Kurikulumnya modern dan menyenangkan."</p>
+                        <footer class="blockquote-footer">Siswa Aktif</footer>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alumni Stories -->
+    <section id="alumni" class="py-5 bg-light animate-on-scroll">
+        <div class="container">
+            <h2 class="text-center mb-4">Kisah Alumni</h2>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="card p-3">
+                        <h5 class="card-title">Alumni Berprestasi — Siti</h5>
+                        <p>Siti, alumni 2018, kini melanjutkan pendidikan di universitas negeri dan aktif di kegiatan sosial.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card p-3">
+                        <h5 class="card-title">Alumni — Budi</h5>
+                        <p>Budi membangun usaha kecil berbasis hasil prakarya yang dipelajari di sekolah.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card p-3">
+                        <h5 class="card-title">Alumni — Ayu</h5>
+                        <p>Ayu aktif sebagai tenaga pengajar setelah menamatkan pendidikan profesi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ & Resources -->
+    <section id="faq" class="py-5 bg-white animate-on-scroll">
+        <div class="container">
+            <h2 class="text-center mb-4">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeadingOne">
+                      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne">Bagaimana cara mendaftar di SMP N1 Sabu Timur?</button>
+                    </h2>
+                    <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                      <div class="accordion-body">Pendaftaran dilakukan secara online dan/atau langsung ke sekolah dengan membawa berkas yang diperlukan. Pastikan semua dokumen persyaratan lengkap sebelum datang untuk verifikasi administrasi.</div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeadingTwo">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo">Apa saja program unggulan sekolah?</button>
+                    </h2>
+                    <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                      <div class="accordion-body">Kurikulum Merdeka, program literasi, robotika, sains terapan, kewirausahaan, dan pembinaan olahraga. Sekolah juga mendukung program pengembangan karakter dan kepemimpinan.</div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeadingThree">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree">Apakah ada beasiswa untuk siswa berprestasi?</button>
+                    </h2>
+                    <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                      <div class="accordion-body">Ya, sekolah menyediakan bantuan dan beasiswa untuk siswa berprestasi berdasarkan kebijakan sekolah. Pengajuan dilakukan melalui kantor administrasi dan dinilai berdasarkan prestasi akademik serta non-akademik.</div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeadingFour">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour">Bagaimana sistem penilaian siswa?</button>
+                    </h2>
+                    <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                      <div class="accordion-body">Penilaian menggunakan kombinasi nilai formatif dan sumatif sesuai Kurikulum Merdeka: tugas proyek, kuis, ujian harian, dan portofolio. Penilaian karakter juga menjadi bagian dari evaluasi berkelanjutan.</div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeadingFive">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFive">Apa fasilitas yang tersedia di sekolah?</button>
+                    </h2>
+                    <div id="faqFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                      <div class="accordion-body">Fasilitas termasuk laboratorium IPA, lab komputer, perpustakaan, lapangan olahraga, ruang seni, dan ruang prakarya. Semua fasilitas dikelola untuk mendukung praktik pembelajaran yang aman dan produktif.</div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeadingSix">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqSix">Apakah tersedia kegiatan ekstrakurikuler?</button>
+                    </h2>
+                    <div id="faqSix" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                      <div class="accordion-body">Ya, termasuk Pramuka, tim olahraga, klub sains, klub musik, seni, dan kewirausahaan. Jadwal dan pendaftaran dapat dilihat pada pengumuman sekolah atau hubungi pembina ekstrakurikuler.</div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeadingSeven">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqSeven">Bagaimana kebijakan keamanan dan kesehatan di sekolah?</button>
+                    </h2>
+                    <div id="faqSeven" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                      <div class="accordion-body">Sekolah bekerja sama dengan layanan kesehatan setempat untuk pemeriksaan berkala. Terdapat prosedur keselamatan, evakuasi darurat, dan kebijakan kebersihan yang diikuti seluruh civitas.</div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqHeadingEight">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqEight">Siapa yang dapat dihubungi untuk pertanyaan lebih lanjut?</button>
+                    </h2>
+                    <div id="faqEight" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                      <div class="accordion-body">Untuk pertanyaan lebih lanjut, hubungi bagian administrasi di <a href="mailto:info@smpn1sabutimur.sch.id">info@smpn1sabutimur.sch.id</a> atau telepon (0380) 123-4567 pada jam kerja.</div>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <h3 class="mt-4">Sumber & Unduhan</h3>
+            <div class="row g-3">
+                <div class="col-md-4"><a class="btn btn-outline-secondary w-100" href="#">Panduan Pendaftaran (PDF)</a></div>
+                <div class="col-md-4"><a class="btn btn-outline-secondary w-100" href="#">Kurikulum & Silabus (PDF)</a></div>
+                <div class="col-md-4"><a class="btn btn-outline-secondary w-100" href="#">Kalender Akademik</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners / Sponsors -->
+    <section id="partners" class="py-5 bg-white animate-on-scroll">
+        <div class="container">
+            <h2 class="text-center mb-4">Mitra & Sponsor</h2>
+            <div class="row align-items-center g-3">
+                <div class="col-6 col-md-3 text-center"><img src="fotogedung.jpg" alt="Mitra 1" class="img-fluid"></div>
+                <div class="col-6 col-md-3 text-center"><img src="fotogedung.jpg" alt="Mitra 2" class="img-fluid"></div>
+                <div class="col-6 col-md-3 text-center"><img src="fotogedung.jpg" alt="Mitra 3" class="img-fluid"></div>
+                <div class="col-6 col-md-3 text-center"><img src="fotogedung.jpg" alt="Mitra 4" class="img-fluid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 animate-on-scroll">
+        <div class="container">
+            <h2 class="text-center mb-4">Kontak Kami</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Alamat</h5>
+                    <p>Jl. Pendidikan No. 1, Sabu Timur, Nusa Tenggara Timur, Indonesia 85391</p>
+                    <h5>Telepon</h5>
+                    <p>(0380) 123-4567</p>
+                    <h5>Email</h5>
+                    <p>info@smpn1sabutimur.sch.id</p>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.9537353153168!3d-37.816279742021665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0xf577d4a32ddf9b!2sMelbourne%20CBD!5e0!3m2!1sid!2sid!4v1600000000000" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="col-md-6">
+                    <h5>Hubungi Kami</h5>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Nama</label>
+                            <input class="form-control" type="text" placeholder="Nama Anda">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input class="form-control" type="email" placeholder="Email Anda">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Pesan</label>
+                            <textarea class="form-control" rows="4" placeholder="Tulis pesan..."></textarea>
+                        </div>
+                        <button class="btn btn-primary">Kirim</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policies & Documents -->
+    <section id="policies" class="py-5 bg-white animate-on-scroll">
+        <div class="container">
+            <h2 class="text-center mb-4">Kebijakan & Dokumen Sekolah</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h5>Privasi & Data</h5>
+                        <p>Kami berkomitmen untuk melindungi data siswa, orang tua, dan staf. Semua data yang dikumpulkan hanya digunakan untuk tujuan administrasi dan pembelajaran. Akses ke data dilindungi oleh prosedur keamanan internal; pihak ketiga hanya dapat menerima data setelah adanya persetujuan atau kebutuhan hukum.</p>
+                        <p>Untuk permintaan akses data, hapus data, atau pertanyaan privasi, silakan hubungi <a href="mailto:privacy@smpn1sabutimur.sch.id">privacy@smpn1sabutimur.sch.id</a>.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <h5>Kode Etik & Tata Tertib</h5>
+                        <p>Sekolah menerapkan kode etik untuk siswa dan guru yang menekankan rasa hormat, integritas, dan tanggung jawab. Pelanggaran akan ditangani mengikuti prosedur tata tertib yang adil.</p>
+                        <ul>
+                            <li>Siswa wajib hadir tepat waktu dan mengikuti aturan berpakaian.</li>
+                            <li>Perundungan tidak ditoleransi; laporkan segera ke wali kelas.</li>
+                            <li>Penggunaan fasilitas harus sesuai petunjuk guru.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card p-3">
+                        <h5>Prosedur Penerimaan</h5>
+                        <ol>
+                            <li>Daftar online melalui formulir pendaftaran resmi.</li>
+                            <li>Serahkan berkas: akta kelahiran, raport, KTP orang tua.</li>
+                            <li>Ikuti seleksi administrasi; pengumuman dilakukan melalui website resmi.</li>
+                            <li>Daftar ulang dengan menyerahkan bukti pembayaran dan formulir kesehatan.</li>
+                        </ol>
+                        <p>Catatan: Jadwal dapat berubah; periksa pengumuman di halaman berita untuk info terbaru.</p>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card p-3">
+                        <h5>Dokumen & Unduhan</h5>
+                        <div class="row g-3">
+                            <div class="col-md-3"><a href="#" class="btn btn-outline-secondary w-100">Panduan Pendaftaran (PDF)</a></div>
+                            <div class="col-md-3"><a href="#" class="btn btn-outline-secondary w-100">Kurikulum & Silabus (PDF)</a></div>
+                            <div class="col-md-3"><a href="#" class="btn btn-outline-secondary w-100">Kalender Akademik 2025 (PDF)</a></div>
+                            <div class="col-md-3"><a href="#" class="btn btn-outline-secondary w-100">Formulir Izin (DOC)</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <h5 class="mt-4">Sitemap</h5>
+            <div class="row">
+                <div class="col-md-3"><a href="#home">Beranda</a></div>
+                <div class="col-md-3"><a href="#about">Tentang</a></div>
+                <div class="col-md-3"><a href="#curriculum">Kurikulum</a></div>
+                <div class="col-md-3"><a href="#staff">Staf & Guru</a></div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-md-3"><a href="#news">Berita</a></div>
+                <div class="col-md-3"><a href="#projects">Proyek</a></div>
+                <div class="col-md-3"><a href="#gallery">Galeri</a></div>
+                <div class="col-md-3"><a href="#contact">Kontak</a></div>
+            </div>
+
+            <hr class="mt-4">
+            <h5 class="mt-4">Kontak & Press</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-1"><strong>Alamat:</strong> Jl. Pendidikan No. 10, Kota Sabu, Nusa Tenggara Timur</p>
+                    <p class="mb-1"><strong>Telepon:</strong> (0380) 123-4567</p>
+                    <p class="mb-1"><strong>Email:</strong> <a href="mailto:info@smpn1sabutimur.sch.id">info@smpn1sabutimur.sch.id</a></p>
+                    <p class="mb-0">Jam kerja: Senin–Jumat, 08:00–15:00</p>
+                </div>
+                <div class="col-md-6">
+                    <h6>Rilis Pers Terbaru</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="#">SMP N1 Sabu Timur Raih Juara Lomba Robotika Regional — 5 Sept 2025</a></li>
+                        <li><a href="#">Penyelenggaraan Program Literasi: 1000 Buku untuk Siswa — 20 Aug 2025</a></li>
+                        <li><a href="#">Kerjasama Baru dengan Industri Lokal untuk Magang Siswa — 12 Jul 2025</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="mt-4">
+            <h5 class="mt-4">Map & Akses</h5>
+            <div class="row mb-3">
+                <div class="col-12">
+                    <div class="embed-responsive embed-responsive-16by9" style="background:#e9ecef; border-radius:6px; padding:20px;">Peta lokasi (embed Google Maps placeholder) — ganti dengan iframe jika diinginkan.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New: Academics & Admissions -->
+    <section id="academics" class="py-5 bg-white section-pad">
+        <div class="container">
+            <h2 class="text-center mb-4">Akademik & Program</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card">
+                        <h4>Program Ilmu Pengetahuan</h4>
+                        <p class="small">Fokus pada sains dasar, eksperimen laboratorium, dan kompetisi ilmiah.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <h4>Program Bahasa</h4>
+                        <p class="small">Keterampilan literasi, debat, dan bahasa asing (Bahasa Inggris intensif).</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <h4>Program Keterampilan & Seni</h4>
+                        <p class="small">Seni budaya, prakarya, dan keterampilan hidup yang siap kerja.</p>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h3>Biaya & Pendaftaran</h3>
+                    <div class="pricing mt-3">
+                        <div class="plan">
+                            <h4>Pendaftaran Reguler</h4>
+                            <p class="small">Biaya pendaftaran nominal + dokumentasi.</p>
+                            <p class="mt-2"><strong>Rp 150.000</strong></p>
+                        </div>
+                        <div class="plan">
+                            <h4>Beasiswa & Subsidi</h4>
+                            <p class="small">Program beasiswa untuk siswa berprestasi dan kurang mampu.</p>
+                            <p class="mt-2"><strong>Kontak administrasi</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h3>Statistik Sekolah</h3>
+                    <div class="stats mt-3">
+                        <div class="item"><h4 class="achievement-counter" data-to="120">120</h4><div class="small">Siswa</div></div>
+                        <div class="item"><h4 class="achievement-counter" data-to="25">25</h4><div class="small">Guru</div></div>
+                        <div class="item"><h4 class="achievement-counter" data-to="35">35</h4><div class="small">Prestasi Tahun Ini</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessibility & Newsletter -->
+    <section id="extras" class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-8">
+                    <div class="accessibility card">
+                        <h4>Aksesibilitas</h4>
+                        <p>Kami berkomitmen untuk memastikan aksesibilitas situs: teks alternatif pada gambar, struktur heading yang semantik, kontrol yang dapat dioperasikan dengan keyboard, dan rasio kontras yang memadai. Jika Anda mengalami hambatan, silakan hubungi kami.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="newsletter">
+                        <div class="flex-col">
+                            <strong>Berlangganan Newsletter</strong>
+                            <p class="small">Dapatkan kabar terbaru via email</p>
+                        </div>
+                        <form id="newsletterForm" class="w-100">
+                            <input type="email" name="email" class="form-control" placeholder="Email Anda" required>
+                            <button class="btn btn--primary" type="submit">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cookie bar will be inserted dynamically by script -->
+
+    <footer class="footer">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-white">Tentang Sekolah</h5>
+                    <p class="text-white-50">SMP N1 Sabu Timur — komitmen pada pendidikan berkualitas dan pengembangan karakter siswa.</p>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h5 class="text-white">Quick Links</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li><a href="#about" class="text-white-50">Tentang</a></li>
+                        <li><a href="#staff" class="text-white-50">Staf & Guru</a></li>
+                        <li><a href="#curriculum" class="text-white-50">Kurikulum</a></li>
+                        <li><a href="#contact" class="text-white-50">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h5 class="text-white">Kontak</h5>
+                    <p class="text-white-50 mb-1">(0380) 123-4567</p>
+                    <p class="text-white-50 mb-1">info@smpn1sabutimur.sch.id</p>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h5 class="text-white">Ikuti Kami</h5>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-light btn-sm rounded-circle" href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-outline-light btn-sm rounded-circle" href="#"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-outline-light btn-sm rounded-circle" href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-top border-white-25">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-white-50">&copy; 2025 SMP N1 Sabu Timur. All rights reserved.</div>
+                <div class="col-md-6 text-end">
+                    <form class="d-flex" onsubmit="event.preventDefault(); alert('Terima kasih telah berlangganan!');">
+                        <input class="form-control form-control-sm me-2" placeholder="Masukkan email untuk newsletter">
+                        <button class="btn btn-sm btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.2.0/js/glightbox.min.js"></script>
+    <script>
+        // UI initializers
+        document.addEventListener('DOMContentLoaded', function(){
+            // AOS init
+            AOS.init({ duration: 800, once: true });
+
+            // GLightbox init
+            const lightbox = GLightbox({ selector: '.glightbox' });
+
+            // Force dark mode by default (user requested a dark background)
+            document.documentElement.classList.add('dark-mode');
+            // Update dark-mode toggle button to reflect active state
+            const dmBtn = document.querySelector('.dark-mode-toggle');
+            if(dmBtn){ dmBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode'; dmBtn.classList.remove('btn-secondary'); dmBtn.classList.add('btn-light'); }
+
+            // Toggle dark mode (also update button state)
+            function toggleDarkMode(){
+                const isDark = document.documentElement.classList.toggle('dark-mode');
+                const btn = document.querySelector('.dark-mode-toggle');
+                if(btn){
+                    if(isDark){ btn.innerHTML = '<i class="fas fa-sun"></i> Light Mode'; btn.classList.remove('btn-secondary'); btn.classList.add('btn-light'); }
+                    else { btn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode'; btn.classList.remove('btn-light'); btn.classList.add('btn-secondary'); }
+                }
+            }
+            window.toggleDarkMode = toggleDarkMode; // expose for button
+
+            // Animate-on-scroll using AOS class additions
+            document.querySelectorAll('.animate-on-scroll').forEach(el => el.setAttribute('data-aos','fade-up'));
+
+            // Generic modal opener for clickable cards and curriculum
+            const detailModalEl = document.getElementById('detailModal');
+            const detailModal = new bootstrap.Modal(detailModalEl);
+            function openDetail(title, html){
+                document.getElementById('detailModalLabel').innerText = title;
+                document.getElementById('detailModalBody').innerHTML = html;
+                detailModal.show();
+            }
+
+            // Hook up clickable elements
+            document.querySelectorAll('.card-click, .curriculum-item').forEach(el => {
+                el.addEventListener('click', () => openDetail(el.dataset.title || 'Detail', el.dataset.content || 'Informasi tidak tersedia'));
+                el.addEventListener('keypress', (e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+            });
+
+            // Make existing news buttons show their modal content if needed
+            // (news modals already exist — they will open via data-bs attributes)
+
+            // Animated counters
+            const counters = document.querySelectorAll('.achievement-counter');
+            const counterObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting){
+                        const el = entry.target;
+                        if(!el.dataset.animated){
+                            el.dataset.animated = '1';
+                            const target = parseInt(el.textContent.replace(/\D/g,'')) || 0;
+                            let start = 0; const duration = 1500; const startTime = performance.now();
+                            requestAnimationFrame(function step(now){
+                                const progress = Math.min((now - startTime)/duration, 1);
+                                el.textContent = Math.floor(progress * target).toLocaleString();
+                                if(progress < 1) requestAnimationFrame(step);
+                                else el.textContent = target.toLocaleString();
+                            });
+                        }
+                    }
+                });
+            }, { threshold: 0.4 });
+            counters.forEach(c => counterObserver.observe(c));
+
+            // Back to top button
+            const backToTop = document.createElement('button');
+            backToTop.className = 'btn btn-primary back-to-top';
+            backToTop.innerHTML = '<i class="fas fa-arrow-up"></i>';
+            document.body.appendChild(backToTop);
+            backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 400) backToTop.style.display = 'block'; else backToTop.style.display = 'none';
+            });
+
+            // Accessibility: allow close modal on ESC automatically handled by Bootstrap
+
+            // Live search removed from Projects per user request. Use site-wide search or filters instead if needed.
+
+            // Upcoming events removed per user request
+            // (previously: static events appended to the achievements section)
+
+            // Re-bind clickable elements including newly added dynamic ones
+            function bindDynamicClicks(){
+                document.querySelectorAll('.card-click, .curriculum-item').forEach(el => {
+                    el.removeEventListener('click', el._clickHandler);
+                    el._clickHandler = ()=> openDetail(el.dataset.title || 'Detail', el.dataset.content || 'Informasi tidak tersedia');
+                    el.addEventListener('click', el._clickHandler);
+                    el.addEventListener('keypress', (e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+                });
+            }
+            bindDynamicClicks();
+
+            // Final adjustments for accessibility
+            document.querySelectorAll('[role="button"]').forEach(el=>{ if(!el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed','false'); });
+        });
+    </script>
+    <script src="javascript.js" defer></script>
+</body>
+</html>
+</html>
