@@ -4,92 +4,112 @@ require_once 'config.php';
 $message = '';
 $success = false;
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $name = sanitize($_POST['name']);
-    $email = sanitize($_POST['email']);
-    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = sanitize($_POST['username']); // username
+    $email = sanitize($_POST['email']);       // optional, bisa kosong
+    $password = $_POST['password'];
+    $confirm_password = $_POST['confirm_password'];
     $role = sanitize($_POST['role']);
-    $nis = isset($_POST['nis']) ? sanitize($_POST['nis']) : null;
+    $nis = $role === 'student' ? sanitize($_POST['nis']) : null;
 
-    // Check if email already exists
-    $stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-    $result = $stmt->get_result();
-
-    if ($result->num_rows > 0) {
-        $message = "Email sudah terdaftar!";
+    // Validasi username
+    if (empty($username)) {
+        $message = "Username harus diisi!";
+    }
+    // Validasi password
+    elseif ($password !== $confirm_password) {
+        $message = "Password dan konfirmasi password tidak cocok!";
     } else {
-        // Insert new user
-        $stmt = $conn->prepare("INSERT INTO users (name, email, password, role, nis) VALUES (?, ?, ?, ?, ?)");
-        $stmt->bind_param("sssss", $name, $email, $password, $role, $nis);
+        // Hash password
+        $password_hashed = password_hash($password, PASSWORD_DEFAULT);
 
-        if ($stmt->execute()) {
-            $success = true;
-            $message = "Pendaftaran berhasil! Silakan login.";
+        // Cek username sudah ada
+        $stmt = $conn->prepare("SELECT id FROM users WHERE username = ?");
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($result->num_rows > 0) {
+            $message = "Username sudah terdaftar!";
         } else {
-            $message = "Terjadi kesalahan. Silakan coba lagi.";
+            // Insert user
+            $stmt = $conn->prepare("INSERT INTO users (username, email, password, role, nis, status) VALUES (?, ?, ?, ?, ?, 'active')");
+            $stmt->bind_param("sssss", $username, $email, $password_hashed, $role, $nis);
+
+            if ($stmt->execute()) {
+                $user_id = $conn->insert_id;
+
+                // Jika siswa, insert ke tabel students
+                if ($role === 'student' && $nis) {
+                    $stmt2 = $conn->prepare("INSERT INTO students (user_id, nis, full_name, status) VALUES (?, ?, ?, 'active')");
+                    $stmt2->bind_param("iss", $user_id, $nis, $username);
+                    $stmt2->execute();
+                }
+
+                $success = true;
+                $message = "Pendaftaran berhasil! Silakan <a href='login.php'>login</a>.";
+            } else {
+                $message = "Terjadi kesalahan, silakan coba lagi.";
+            }
         }
     }
 }
-
-require_once 'includes/header.php';
 ?>
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - SMP N1 Sabu Timur</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Pendaftaran Akun</h4>
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Form Pendaftaran Akun</h4>
                 </div>
                 <div class="card-body">
-                    <?php if ($message): ?>
-                        <div class="alert alert-<?php echo $success ? 'success' : 'danger'; ?>">
-                            <?php echo $message; ?>
-                        </div>
+                    <?php if($message): ?>
+                        <div class="alert alert-<?php echo $success ? 'success':'danger'; ?>"><?php echo $message; ?></div>
                     <?php endif; ?>
-
                     <form method="POST" action="">
                         <div class="mb-3">
-                            <label for="name" class="form-label">Nama Lengkap</label>
-                            <input type="text" class="form-control" id="name" name="name" required>
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control" name="username" id="username" required>
                         </div>
-
                         <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" name="email" required>
+                            <label for="email" class="form-label">Email (opsional)</label>
+                            <input type="email" class="form-control" name="email" id="email">
                         </div>
-
                         <div class="mb-3">
                             <label for="role" class="form-label">Peran</label>
-                            <select class="form-control" id="role" name="role" required onchange="toggleNIS(this.value)">
+                            <select class="form-control" name="role" id="role" required onchange="toggleNIS(this.value)">
                                 <option value="">Pilih Peran</option>
                                 <option value="student">Siswa</option>
                                 <option value="teacher">Guru</option>
+                                <option value="admin">Admin</option>
                             </select>
                         </div>
-
-                        <div class="mb-3" id="nisField" style="display: none;">
+                        <div class="mb-3" id="nisField" style="display:none;">
                             <label for="nis" class="form-label">NIS (Nomor Induk Siswa)</label>
-                            <input type="text" class="form-control" id="nis" name="nis">
+                            <input type="text" class="form-control" name="nis" id="nis">
                         </div>
-
                         <div class="mb-3">
                             <label for="password" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="password" name="password" required>
+                            <input type="password" class="form-control" name="password" id="password" required>
                         </div>
-
                         <div class="mb-3">
                             <label for="confirm_password" class="form-label">Konfirmasi Password</label>
-                            <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
+                            <input type="password" class="form-control" name="confirm_password" id="confirm_password" required>
                         </div>
-
                         <button type="submit" class="btn btn-primary w-100">Daftar</button>
                     </form>
-
                     <div class="text-center mt-3">
-                        <p>Sudah punya akun? <a href="login.php">Login di sini</a></p>
+                        Sudah punya akun? <a href="login.php">Login di sini</a>
                     </div>
                 </div>
             </div>
@@ -98,27 +118,11 @@ require_once 'includes/header.php';
 </div>
 
 <script>
-function toggleNIS(role) {
+function toggleNIS(role){
     const nisField = document.getElementById('nisField');
-    if (role === 'student') {
-        nisField.style.display = 'block';
-        document.getElementById('nis').required = true;
-    } else {
-        nisField.style.display = 'none';
-        document.getElementById('nis').required = false;
-    }
+    document.getElementById('nis').required = role==='student';
+    nisField.style.display = role==='student' ? 'block':'none';
 }
-
-// Password confirmation validation
-document.querySelector('form').addEventListener('submit', function(e) {
-    const password = document.getElementById('password').value;
-    const confirmPassword = document.getElementById('confirm_password').value;
-
-    if (password !== confirmPassword) {
-        e.preventDefault();
-        alert('Password dan konfirmasi password tidak cocok!');
-    }
-});
 </script>
-
-<?php require_once 'includes/footer.php'; ?>
+</body>
+</html>

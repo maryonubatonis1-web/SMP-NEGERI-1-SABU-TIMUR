@@ -3,18 +3,43 @@ require_once 'config.php';
 
 // Sample data for users
 $users = [
-    ['name' => 'Admin Utama', 'email' => 'admin@smpn1sabutimur.sch.id', 'password' => password_hash('spenza2006', PASSWORD_DEFAULT), 'role' => 'admin', 'nis' => null],
-    ['name' => 'Atinormiati Ludji', 'email' => 'kepala@smpn1sabutimur.sch.id', 'password' => password_hash('spenza2006', PASSWORD_DEFAULT), 'role' => 'teacher', 'nis' => null],
-    ['name' => 'Mesrina Ly', 'email' => 'mesrina@smpn1sabutimur.sch.id', 'password' => password_hash('spenza2006', PASSWORD_DEFAULT), 'role' => 'teacher', 'nis' => null],
-    ['name' => 'Maritje J Lokay', 'email' => 'maritje@smpn1sabutimur.sch.id', 'password' => password_hash('spenza2006', PASSWORD_DEFAULT), 'role' => 'teacher', 'nis' => null],
-    ['name' => 'Ahmad Siswa', 'email' => 'ahmad@student.sch.id', 'password' => password_hash('spenza2006', PASSWORD_DEFAULT), 'role' => 'student', 'nis' => '2024001'],
-    ['name' => 'Siti Siswi', 'email' => 'siti@student.sch.id', 'password' => password_hash('spenza2006', PASSWORD_DEFAULT), 'role' => 'student', 'nis' => '2024002'],
+    ['username' => 'admin', 'full_name' => 'Admin Utama', 'email' => 'admin@smpn1sabutimur.sch.id', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'admin'],
+    ['username' => 'atinormiati', 'full_name' => 'Atinormiati Ludji', 'email' => 'kepala@smpn1sabutimur.sch.id', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'teacher'],
+    ['username' => 'mesrina', 'full_name' => 'Mesrina Ly', 'email' => 'mesrina@smpn1sabutimur.sch.id', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'teacher'],
+    ['username' => 'maritje', 'full_name' => 'Maritje J Lokay', 'email' => 'maritje@smpn1sabutimur.sch.id', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'teacher'],
+    ['username' => 'ahmad', 'full_name' => 'Ahmad Siswa', 'email' => 'ahmad@student.sch.id', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'student'],
+    ['username' => 'siti', 'full_name' => 'Siti Siswi', 'email' => 'siti@student.sch.id', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'student'],
 ];
 
 // Insert users
 foreach ($users as $user) {
-    $stmt = $conn->prepare("INSERT INTO users (name, email, password, role, nis) VALUES (?, ?, ?, ?, ?)");
-    $stmt->bind_param("sssss", $user['name'], $user['email'], $user['password'], $user['role'], $user['nis']);
+    $stmt = $conn->prepare("INSERT INTO users (username, full_name, email, password, role) VALUES (?, ?, ?, ?, ?)");
+    $stmt->bind_param("sssss", $user['username'], $user['full_name'], $user['email'], $user['password'], $user['role']);
+    $stmt->execute();
+}
+
+// Insert teachers
+$teachers = [
+    ['user_id' => 2, 'nip' => '1980010112345678', 'full_name' => 'Atinormiati Ludji', 'subject' => 'Administrasi'],
+    ['user_id' => 3, 'nip' => '1980020212345678', 'full_name' => 'Mesrina Ly', 'subject' => 'Matematika'],
+    ['user_id' => 4, 'nip' => '1980030312345678', 'full_name' => 'Maritje J Lokay', 'subject' => 'IPA'],
+];
+
+foreach ($teachers as $teacher) {
+    $stmt = $conn->prepare("INSERT INTO teachers (user_id, nip, full_name, subject) VALUES (?, ?, ?, ?)");
+    $stmt->bind_param("isss", $teacher['user_id'], $teacher['nip'], $teacher['full_name'], $teacher['subject']);
+    $stmt->execute();
+}
+
+// Insert students
+$students = [
+    ['user_id' => 5, 'nis' => '2024001', 'nisn' => '1234567890', 'full_name' => 'Ahmad Siswa', 'class' => '9A'],
+    ['user_id' => 6, 'nis' => '2024002', 'nisn' => '1234567891', 'full_name' => 'Siti Siswi', 'class' => '9A'],
+];
+
+foreach ($students as $student) {
+    $stmt = $conn->prepare("INSERT INTO students (user_id, nis, nisn, full_name, class) VALUES (?, ?, ?, ?, ?)");
+    $stmt->bind_param("issss", $student['user_id'], $student['nis'], $student['nisn'], $student['full_name'], $student['class']);
     $stmt->execute();
 }
 
@@ -167,8 +192,10 @@ foreach ($grades as $grade) {
 echo "Database populated successfully with sample data!";
 echo "<br><br>";
 echo "<strong>Login Credentials:</strong><br>";
-echo "Admin: admin@smpn1sabutimur.sch.id / spenza2006<br>";
-echo "Teacher: mesrina@smpn1sabutimur.sch.id / spenza2006<br>";
-echo "Student: ahmad@student.sch.id / spenza2006<br>";
-echo "Student: siti@student.sch.id / spenza2006<br>";
+echo "Admin: admin / 2026<br>";
+echo "Teacher: mesrina / 2026<br>";
+echo "Teacher: atinormiati / 2026<br>";
+echo "Teacher: maritje / 2026<br>";
+echo "Student: ahmad / 2026<br>";
+echo "Student: siti / 2026<br>";
 ?>
