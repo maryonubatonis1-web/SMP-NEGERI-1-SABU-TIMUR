@@ -177,8 +177,9 @@ CREATE TABLE announcements (
 );
 
 -- Insert default admin user
-INSERT INTO users (username, password, email, full_name, role, status) VALUES
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin@smpn1sabutimur.sch.id', 'Administrator', 'admin', 'active');
+INSERT INTO users (username, password, full_name, role, status) VALUES
+('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator', 'admin', 'active'),
+('spenzasatim', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Spenza Satim', 'admin', 'active');
 
 -- Insert sample staff
 INSERT INTO staff (name, position, bio) VALUES

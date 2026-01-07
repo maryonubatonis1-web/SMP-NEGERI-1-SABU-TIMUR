@@ -3,18 +3,18 @@ require_once 'config.php';
 
 // Sample data for users
 $users = [
-    ['username' => 'admin', 'full_name' => 'Admin Utama', 'email' => 'admin@smpn1sabutimur.sch.id', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'admin'],
-    ['username' => 'atinormiati', 'full_name' => 'Atinormiati Ludji', 'email' => 'kepala@smpn1sabutimur.sch.id', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'teacher'],
-    ['username' => 'mesrina', 'full_name' => 'Mesrina Ly', 'email' => 'mesrina@smpn1sabutimur.sch.id', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'teacher'],
-    ['username' => 'maritje', 'full_name' => 'Maritje J Lokay', 'email' => 'maritje@smpn1sabutimur.sch.id', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'teacher'],
-    ['username' => 'ahmad', 'full_name' => 'Ahmad Siswa', 'email' => 'ahmad@student.sch.id', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'student'],
-    ['username' => 'siti', 'full_name' => 'Siti Siswi', 'email' => 'siti@student.sch.id', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'student'],
+    ['username' => 'admin', 'full_name' => 'Admin Utama', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'admin'],
+    ['username' => 'atinormiati', 'full_name' => 'Atinormiati Ludji', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'teacher'],
+    ['username' => 'mesrina', 'full_name' => 'Mesrina Ly', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'teacher'],
+    ['username' => 'maritje', 'full_name' => 'Maritje J Lokay', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'teacher'],
+    ['username' => 'ahmad', 'full_name' => 'Ahmad Siswa', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'student'],
+    ['username' => 'siti', 'full_name' => 'Siti Siswi', 'password' => password_hash('2026', PASSWORD_DEFAULT), 'role' => 'student'],
 ];
 
 // Insert users
 foreach ($users as $user) {
-    $stmt = $conn->prepare("INSERT INTO users (username, full_name, email, password, role) VALUES (?, ?, ?, ?, ?)");
-    $stmt->bind_param("sssss", $user['username'], $user['full_name'], $user['email'], $user['password'], $user['role']);
+    $stmt = $conn->prepare("INSERT INTO users (username, full_name, password, role) VALUES (?, ?, ?, ?)");
+    $stmt->bind_param("ssss", $user['username'], $user['full_name'], $user['password'], $user['role']);
     $stmt->execute();
 }
 
@@ -193,6 +193,7 @@ echo "Database populated successfully with sample data!";
 echo "<br><br>";
 echo "<strong>Login Credentials:</strong><br>";
 echo "Admin: admin / 2026<br>";
+echo "Admin: spenzasatim / 2026<br>";
 echo "Teacher: mesrina / 2026<br>";
 echo "Teacher: atinormiati / 2026<br>";
 echo "Teacher: maritje / 2026<br>";

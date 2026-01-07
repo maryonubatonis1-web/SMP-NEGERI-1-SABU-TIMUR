@@ -51,7 +51,7 @@ require_once 'includes/sidebar.php';
                 <thead>
                     <tr>
                         <th>Nama</th>
-                        <th>Email</th>
+                        <th>Username</th>
                         <th>Peran</th>
                         <th>Status</th>
                         <th>Aksi</th>
@@ -60,12 +60,12 @@ require_once 'includes/sidebar.php';
                 <tbody>
                     <?php foreach ($users as $user): ?>
                         <tr>
-                            <td><?php echo htmlspecialchars($user['name']); ?></td>
-                            <td><?php echo htmlspecialchars($user['email']); ?></td>
+                            <td><?php echo htmlspecialchars($user['full_name']); ?></td>
+                            <td><?php echo htmlspecialchars($user['username']); ?></td>
                             <td><?php echo htmlspecialchars($user['role']); ?></td>
                             <td><?php echo htmlspecialchars($user['status']); ?></td>
                             <td>
-                                <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#changePasswordModal" data-user-id="<?php echo $user['id']; ?>" data-user-name="<?php echo htmlspecialchars($user['name']); ?>">Ubah Password</button>
+                                <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#changePasswordModal" data-user-id="<?php echo $user['id']; ?>" data-user-name="<?php echo htmlspecialchars($user['full_name']); ?>">Ubah Password</button>
                             </td>
                         </tr>
                     <?php endforeach; ?>

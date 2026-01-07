@@ -1,8 +1,10 @@
-# Login System Fix and UI Improvement
+# TODO List for Login Modification
 
-## Tasks
-- [ ] Fix login.php to accept either username or email in a single field
-- [ ] Update login form UI to be more attractive and user-friendly
-- [ ] Fix inconsistency in register.php (use 'username' instead of 'name')
-- [ ] Test the login functionality with different inputs
-- [ ] Ensure proper error messages and validation
+- [x] Update database.sql to remove email column from users table
+- [x] Update login.php to use only username for authentication
+- [x] Update register.php to remove email field
+- [x] Update populate_database.php to remove email from user inserts and add user 'spenzasatim' with password '2026'
+- [x] Update admin/manage_users.php to remove email display
+- [x] Update admin/manage_contacts.php if needed (but contact messages use email separately)
+- [x] Run setup_database.php to apply schema changes
+- [ ] Test login with new username-only system

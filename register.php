@@ -6,7 +6,6 @@ $success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = sanitize($_POST['username']); // username
-    $email = sanitize($_POST['email']);       // optional, bisa kosong
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
     $role = sanitize($_POST['role']);
@@ -33,8 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $message = "Username sudah terdaftar!";
         } else {
             // Insert user
-            $stmt = $conn->prepare("INSERT INTO users (username, email, password, role, nis, status) VALUES (?, ?, ?, ?, ?, 'active')");
-            $stmt->bind_param("sssss", $username, $email, $password_hashed, $role, $nis);
+            $stmt = $conn->prepare("INSERT INTO users (username, password, role, nis, status) VALUES (?, ?, ?, ?, 'active')");
+            $stmt->bind_param("ssss", $username, $password_hashed, $role, $nis);
 
             if ($stmt->execute()) {
                 $user_id = $conn->insert_id;
@@ -81,10 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <label for="username" class="form-label">Username</label>
                             <input type="text" class="form-control" name="username" id="username" required>
                         </div>
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email (opsional)</label>
-                            <input type="email" class="form-control" name="email" id="email">
-                        </div>
+
                         <div class="mb-3">
                             <label for="role" class="form-label">Peran</label>
                             <select class="form-control" name="role" id="role" required onchange="toggleNIS(this.value)">
