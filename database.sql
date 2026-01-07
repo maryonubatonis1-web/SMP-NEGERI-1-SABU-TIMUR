@@ -1,8 +1,8 @@
 -- Database schema for SMP N1 Sabu Timur
 -- Run this SQL to create the database structure
 
-CREATE DATABASE IF NOT EXISTS school_db;
-USE school_db;
+CREATE DATABASE IF NOT EXISTS smp_negeri_1_sabu_timur;
+USE smp_negeri_1_sabu_timur;
 
 -- Users table for authentication
 CREATE TABLE users (
@@ -44,8 +44,9 @@ CREATE TABLE news (
 CREATE TABLE achievements (
     id INT PRIMARY KEY AUTO_INCREMENT,
     title VARCHAR(255) NOT NULL,
-    value INT NOT NULL,
     description TEXT,
+    date_achieved DATE,
+    category VARCHAR(50),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
@@ -128,7 +129,9 @@ CREATE TABLE subjects (
     subject_name VARCHAR(100) NOT NULL,
     subject_code VARCHAR(10) UNIQUE NOT NULL,
     description TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    teacher_id INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE SET NULL
 );
 
 -- Grades table
@@ -174,8 +177,9 @@ CREATE TABLE announcements (
 );
 
 -- Insert default admin user
-INSERT INTO users (username, password, email, full_name, role, status) VALUES
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin@smpn1sabutimur.sch.id', 'Administrator', 'admin', 'active');
+INSERT INTO users (username, password, full_name, role, status) VALUES
+('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator', 'admin', 'active'),
+('spenzasatim', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Spenza Satim', 'admin', 'active');
 
 -- Insert sample staff
 INSERT INTO staff (name, position, bio) VALUES
